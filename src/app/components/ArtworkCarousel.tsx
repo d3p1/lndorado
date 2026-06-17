@@ -35,9 +35,10 @@ export default function ArtworkCarousel({
                 className="artwork-carousel__swiper"
                 modules={[Autoplay, A11y]}
                 direction="vertical"
-                slidesPerView={8}
+                slidesPerView={7}
                 spaceBetween={40}
                 loop={true}
+                watchSlidesProgress={true}
                 observer
                 observeParents
                 speed={2000}
