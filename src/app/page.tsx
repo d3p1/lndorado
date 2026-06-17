@@ -73,7 +73,7 @@ export default function Page() {
     return (
         <div className="portfolio-page">
             <main className="portfolio-grid">
-                <section className="portfolio-panel portfolio-main">
+                <section className="portfolio-main">
                     <div className="portfolio-content-stack">
                         <section className="portfolio-panel profile-card">
                             <div className="profile-card__avatar" aria-hidden>

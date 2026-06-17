@@ -6,7 +6,6 @@
  */
 'use client'
 
-import {delayUntilRuntimeStage} from 'next/dist/server/app-render/dynamic-rendering'
 import Image from 'next/image'
 import {Autoplay, A11y} from 'swiper/modules'
 import {Swiper, SwiperSlide} from 'swiper/react'
@@ -31,10 +30,7 @@ export default function ArtworkCarousel({
     }
 
     return (
-        <section
-            className="portfolio-panel artwork-carousel"
-            aria-label="Artwork carousel"
-        >
+        <section className="artwork-carousel" aria-label="Artwork carousel">
             <Swiper
                 className="artwork-carousel__swiper"
                 modules={[Autoplay, A11y]}
