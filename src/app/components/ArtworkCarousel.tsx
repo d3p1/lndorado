@@ -62,8 +62,9 @@ export default function ArtworkCarousel({
                             <Image
                                 src={artwork.imageSrc}
                                 alt={artwork.imageAlt}
-                                fill
-                                sizes="(max-width: 960px) 100vw, 33vw"
+                                width={400}
+                                height={400}
+                                sizes="400px"
                                 className="artwork-frame__image"
                             />
                         </article>

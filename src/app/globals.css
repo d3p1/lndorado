@@ -160,17 +160,20 @@ ul {
 }
 
 .artwork-carousel__swiper {
-    width: 100%;
-    height: clamp(18rem, 42vw, 30rem);
+    width: 400px;
+    height: calc((400px * 8) + (40px * 7));
     border-radius: var(--radius-xl);
+    margin: 0 auto;
 }
 
 .artwork-carousel__slide {
     display: flex;
-    align-items: stretch;
+    align-items: center;
+    justify-content: center;
 }
 
 .artwork-frame {
+    position: relative;
     width: 100%;
     height: 100%;
     border-radius: var(--radius-xl);
