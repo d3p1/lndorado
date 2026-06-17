@@ -30,37 +30,47 @@ export default async function ArtworkDetailPage({params}: PageProps) {
 
     return (
         <main className="artwork-detail-page">
-            <div className="artwork-detail-card">
+            <div className="artwork-detail-shell">
                 <Link href="/" className="artwork-detail-back-link">
                     ← Back to portfolio
                 </Link>
 
-                <div className="artwork-detail-image-wrap">
-                    <Image
-                        src={artwork.imageSrc}
-                        alt={artwork.title}
-                        width={1600}
-                        height={2000}
-                        sizes="(max-width: 960px) 100vw, 85vw"
-                        className="artwork-detail-image"
-                        priority
-                    />
-                </div>
+                <article className="artwork-detail-card">
+                    <div className="artwork-detail-image-wrap">
+                        <Image
+                            src={artwork.imageSrc}
+                            alt={artwork.title}
+                            width={1600}
+                            height={2000}
+                            sizes="(max-width: 960px) 100vw, 70vw"
+                            className="artwork-detail-image"
+                            priority
+                        />
+                    </div>
 
-                <section className="artwork-detail-info">
-                    <h1>{artwork.title}</h1>
-                    <ul>
-                        <li>
-                            <span>Details:</span> {artwork.details}
-                        </li>
-                        <li>
-                            <span>Size:</span> {artwork.size}
-                        </li>
-                        <li>
-                            <span>Year:</span> {artwork.year}
-                        </li>
-                    </ul>
-                </section>
+                    <section
+                        className="artwork-detail-info"
+                        aria-labelledby="artwork-detail-title"
+                    >
+                        <p className="artwork-detail-eyebrow">Artwork</p>
+                        <h1 id="artwork-detail-title">{artwork.title}</h1>
+
+                        <dl className="artwork-detail-meta-list">
+                            <div className="artwork-detail-meta-row">
+                                <dt>Details</dt>
+                                <dd>{artwork.details}</dd>
+                            </div>
+                            <div className="artwork-detail-meta-row">
+                                <dt>Size</dt>
+                                <dd>{artwork.size}</dd>
+                            </div>
+                            <div className="artwork-detail-meta-row">
+                                <dt>Year</dt>
+                                <dd>{artwork.year}</dd>
+                            </div>
+                        </dl>
+                    </section>
+                </article>
             </div>
         </main>
     )
