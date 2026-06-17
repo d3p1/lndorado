@@ -1,65 +1,104 @@
-import Image from 'next/image'
+/**
+ * @description Page
+ * @author      C. M. de Picciotto <d3p1@d3p1.dev> (https://d3p1.dev/)
+ * @todo        Create components for each section
+ * @todo        Improve how language/translations are handled
+ */
+import ArtworkCarousel from './components/ArtworkCarousel'
 
-export default function Home() {
+const experienceItems = [
+    'Placeholder Residency · Contemporary Atelier (2024)',
+    'Placeholder Group Show · Northern Art House (2023)',
+    'Placeholder Commission · Private Collection (2022)',
+]
+
+const artworkItems = [
+    {
+        title: 'Untitled Composition I',
+        details: 'Mixed media on canvas · 2025',
+    },
+    {
+        title: 'Nocturne in Dusty Rose',
+        details: 'Acrylic and ink · 2024',
+    },
+    {
+        title: 'Soft Geometry',
+        details: 'Paper collage · 2023',
+    },
+]
+
+export default function Page() {
     return (
-        <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-            <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-                <Image
-                    className="dark:invert"
-                    src="/nextjs-static-template/next.svg"
-                    alt="Next.js logo"
-                    width={100}
-                    height={20}
-                    priority
-                />
-                <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-                    <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-                        To get started, edit the page.tsx file.
-                    </h1>
-                    <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-                        Looking for a starting point or more instructions? Head
-                        over to{' '}
-                        <a
-                            href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                            className="font-medium text-zinc-950 dark:text-zinc-50"
-                        >
-                            Templates
-                        </a>{' '}
-                        or the{' '}
-                        <a
-                            href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                            className="font-medium text-zinc-950 dark:text-zinc-50"
-                        >
-                            Learning
-                        </a>{' '}
-                        center.
-                    </p>
-                </div>
-                <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-                    <a
-                        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-                        href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <Image
-                            className="dark:invert"
-                            src="/nextjs-static-template/vercel.svg"
-                            alt="Vercel logomark"
-                            width={16}
-                            height={16}
-                        />
-                        Deploy Now
-                    </a>
-                    <a
-                        className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-                        href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Documentation
-                    </a>
-                </div>
+        <div className="portfolio-page">
+            <main className="portfolio-grid">
+                <section className="portfolio-panel portfolio-main">
+                    <div className="portfolio-content-stack">
+                        <section className="portfolio-panel profile-card">
+                            <div className="profile-card__avatar" aria-hidden>
+                                AP
+                            </div>
+
+                            <h1 className="profile-card__name">
+                                Amelia Placeholder
+                            </h1>
+
+                            <p className="profile-card__bio">
+                                Short bio placeholder: multidisciplinary artist
+                                based in a fictional city, working between
+                                painting, collage, and spatial composition.
+                            </p>
+                        </section>
+
+                        <section className="portfolio-panel">
+                            <h2 className="portfolio-section-title">
+                                Experience
+                            </h2>
+                            <ul className="experience-list">
+                                {experienceItems.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        </section>
+
+                        <article className="portfolio-content-block">
+                            <h2>Artist Statement</h2>
+                            <p>
+                                Placeholder copy: describe the intent behind the
+                                body of work, the recurring symbols, and the
+                                emotional atmosphere the artist seeks to create.
+                                Keep this area long-form so visitors can immerse
+                                themselves in the concept.
+                            </p>
+                        </article>
+
+                        <article className="portfolio-content-block">
+                            <h2>Current Focus</h2>
+                            <ul>
+                                <li>
+                                    Ongoing studio exploration in layered
+                                    textures and tonal gradients.
+                                </li>
+                                <li>
+                                    Placeholder collaboration with a curated art
+                                    space.
+                                </li>
+                                <li>
+                                    Preparation for a future site-specific
+                                    installation.
+                                </li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+
+                <aside className="portfolio-sidebar">
+                    <section className="portfolio-panel">
+                        <h2 className="portfolio-section-title">
+                            Selected Works
+                        </h2>
+                        <ArtworkCarousel artworks={artworkItems} />
+                    </section>
+                </aside>
             </main>
         </div>
     )
