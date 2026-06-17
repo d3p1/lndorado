@@ -13,19 +13,23 @@ export default function Page() {
         <div className="portfolio-page">
             <main className="portfolio-grid">
                 <section className="portfolio-main">
+                    <div className="flex-col items-center justify-center">
+                        <Image
+                            src={'/lndorado/profile.png'}
+                            alt="Laura Nicole Dorado"
+                            width={200}
+                            height={200}
+                            className="profile-card__avatar mx-auto"
+                        />
+
+                        <h1 className="profile-card__name text-center">
+                            Laura Nicole Dorado
+                        </h1>
+                    </div>
+
                     <div className="portfolio-content-stack">
                         <section className="portfolio-panel profile-card">
-                            <Image
-                                src={'/lndorado/profile.png'}
-                                alt="Laura Nicole Dorado"
-                                width={200}
-                                height={200}
-                                className="profile-card__avatar"
-                            />
-
-                            <h1 className="profile-card__name">
-                                Laura Nicole Dorado
-                            </h1>
+                            <h2 className="portfolio-section-title">Bio</h2>
 
                             <p className="profile-card__bio">
                                 Nací en Buenos Aires, Argentina, el 10 de junio
@@ -90,7 +94,9 @@ export default function Page() {
                         </section>
 
                         <section className="portfolio-panel">
-                            <h2 className="portfolio-section-title">CV</h2>
+                            <h2 className="portfolio-section-title text-center">
+                                CV
+                            </h2>
                             {experience.map((item, index) => (
                                 <div key={index} className="experience-list">
                                     <h3 className="font-bold py-4">
@@ -114,7 +120,7 @@ export default function Page() {
                         </section>
 
                         <article className="portfolio-content-block">
-                            <h2>Memoria Conceptual</h2>
+                            <h2 className="text-center">Memoria Conceptual</h2>
                             <p>
                                 Mi producción artística se desarrolla
                                 principalmente en el campo del grabado y el arte
