@@ -10,21 +10,9 @@ import Image from 'next/image'
 import {Autoplay, A11y} from 'swiper/modules'
 import {Swiper, SwiperSlide} from 'swiper/react'
 import 'swiper/css'
+import {artworks, getArtworkPath} from '../_etc/artwork'
 
-type Artwork = {
-    title: string
-    details: string
-    imageSrc: string
-    imageAlt: string
-}
-
-type ArtworkCarouselProps = {
-    artworks: ReadonlyArray<Artwork>
-}
-
-export default function ArtworkCarousel({
-    artworks,
-}: Readonly<ArtworkCarouselProps>) {
+export default function ArtworkCarousel() {
     if (artworks.length === 0) {
         return null
     }
@@ -55,16 +43,22 @@ export default function ArtworkCarousel({
                         key={`${artwork.title}-${artwork.imageSrc}`}
                         className="artwork-carousel__slide"
                     >
-                        <article className="artwork-frame" aria-live="polite">
-                            <Image
-                                src={artwork.imageSrc}
-                                alt={artwork.imageAlt}
-                                width={400}
-                                height={400}
-                                sizes="400px"
-                                className="artwork-frame__image"
-                            />
-                        </article>
+                        <a
+                            href={getArtworkPath(artwork.imageSrc)}
+                            className="artwork-frame"
+                            aria-label={`View ${artwork.title}`}
+                        >
+                            <article aria-live="polite">
+                                <Image
+                                    src={artwork.imageSrc}
+                                    alt={artwork.title}
+                                    width={400}
+                                    height={400}
+                                    sizes="400px"
+                                    className="artwork-frame__image"
+                                />
+                            </article>
+                        </a>
                     </SwiperSlide>
                 ))}
             </Swiper>
