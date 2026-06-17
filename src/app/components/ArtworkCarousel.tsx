@@ -6,11 +6,17 @@
  */
 'use client'
 
-import {useState} from 'react'
+import {delayUntilRuntimeStage} from 'next/dist/server/app-render/dynamic-rendering'
+import Image from 'next/image'
+import {Autoplay, A11y} from 'swiper/modules'
+import {Swiper, SwiperSlide} from 'swiper/react'
+import 'swiper/css'
 
 type Artwork = {
     title: string
     details: string
+    imageSrc: string
+    imageAlt: string
 }
 
 type ArtworkCarouselProps = {
@@ -20,52 +26,50 @@ type ArtworkCarouselProps = {
 export default function ArtworkCarousel({
     artworks,
 }: Readonly<ArtworkCarouselProps>) {
-    const [activeArtworkIndex, setActiveArtworkIndex] = useState(0)
-
     if (artworks.length === 0) {
         return null
     }
 
-    const artwork = artworks[activeArtworkIndex]
-
-    const updateActiveArtwork = (nextIndex: number) => {
-        const wrappedIndex = (nextIndex + artworks.length) % artworks.length
-
-        setActiveArtworkIndex(wrappedIndex)
-    }
-
     return (
-        <section className="artwork-carousel" aria-label="Artwork carousel">
-            <article className="artwork-frame" aria-live="polite">
-                <p className="artwork-frame__label">Image Placeholder</p>
-                <h3 className="artwork-frame__title">{artwork.title}</h3>
-                <p className="artwork-frame__details">{artwork.details}</p>
-            </article>
-
-            <div className="artwork-carousel__controls">
-                <button
-                    type="button"
-                    className="artwork-carousel__button"
-                    onClick={() => updateActiveArtwork(activeArtworkIndex - 1)}
-                    aria-label="Show previous artwork"
-                >
-                    Previous
-                </button>
-
-                <p className="artwork-carousel__counter" aria-live="polite">
-                    {String(activeArtworkIndex + 1).padStart(2, '0')} /{' '}
-                    {String(artworks.length).padStart(2, '0')}
-                </p>
-
-                <button
-                    type="button"
-                    className="artwork-carousel__button"
-                    onClick={() => updateActiveArtwork(activeArtworkIndex + 1)}
-                    aria-label="Show next artwork"
-                >
-                    Next
-                </button>
-            </div>
+        <section
+            className="portfolio-panel artwork-carousel"
+            aria-label="Artwork carousel"
+        >
+            <Swiper
+                className="artwork-carousel__swiper"
+                modules={[Autoplay, A11y]}
+                direction="vertical"
+                slidesPerView={8}
+                spaceBetween={40}
+                loop={true}
+                observer
+                observeParents
+                speed={2000}
+                autoplay={{
+                    delay: 100,
+                }}
+                a11y={{
+                    enabled: true,
+                    containerMessage: 'Artwork carousel',
+                }}
+            >
+                {artworks.map((artwork) => (
+                    <SwiperSlide
+                        key={`${artwork.title}-${artwork.imageSrc}`}
+                        className="artwork-carousel__slide"
+                    >
+                        <article className="artwork-frame" aria-live="polite">
+                            <Image
+                                src={artwork.imageSrc}
+                                alt={artwork.imageAlt}
+                                fill
+                                sizes="(max-width: 960px) 100vw, 33vw"
+                                className="artwork-frame__image"
+                            />
+                        </article>
+                    </SwiperSlide>
+                ))}
+            </Swiper>
         </section>
     )
 }

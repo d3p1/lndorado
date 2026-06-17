@@ -14,16 +14,58 @@ const experienceItems = [
 
 const artworkItems = [
     {
-        title: 'Untitled Composition I',
-        details: 'Mixed media on canvas · 2025',
+        title: 'Selected Work 01',
+        details: 'Series study · 2025',
+        imageSrc: '/lndorado/work/1.jpeg',
+        imageAlt: 'Selected artwork 01',
     },
     {
-        title: 'Nocturne in Dusty Rose',
-        details: 'Acrylic and ink · 2024',
+        title: 'Selected Work 02',
+        details: 'Series study · 2025',
+        imageSrc: '/lndorado/work/2.jpeg',
+        imageAlt: 'Selected artwork 02',
     },
     {
-        title: 'Soft Geometry',
-        details: 'Paper collage · 2023',
+        title: 'Selected Work 03',
+        details: 'Series study · 2025',
+        imageSrc: '/lndorado/work/3.jpeg',
+        imageAlt: 'Selected artwork 03',
+    },
+    {
+        title: 'Selected Work 04',
+        details: 'Series study · 2025',
+        imageSrc: '/lndorado/work/4.jpeg',
+        imageAlt: 'Selected artwork 04',
+    },
+    {
+        title: 'Selected Work 05',
+        details: 'Series study · 2025',
+        imageSrc: '/lndorado/work/5.jpeg',
+        imageAlt: 'Selected artwork 05',
+    },
+    {
+        title: 'Selected Work 06',
+        details: 'Series study · 2025',
+        imageSrc: '/lndorado/work/6.jpeg',
+        imageAlt: 'Selected artwork 06',
+    },
+    {
+        title: 'Selected Work 07',
+        details: 'Series study · 2025',
+        imageSrc: '/lndorado/work/7.jpeg',
+        imageAlt: 'Selected artwork 07',
+    },
+    {
+        title: 'Selected Work 08',
+        details: 'Series study · 2025',
+        imageSrc: '/lndorado/work/8.jpeg',
+        imageAlt: 'Selected artwork 08',
+    },
+    {
+        title: 'Selected Work 09',
+        details: 'Series study · 2025',
+        imageSrc: '/lndorado/work/9.jpeg',
+        imageAlt: 'Selected artwork 09',
     },
 ]
 
@@ -92,12 +134,7 @@ export default function Page() {
                 </section>
 
                 <aside className="portfolio-sidebar">
-                    <section className="portfolio-panel">
-                        <h2 className="portfolio-section-title">
-                            Selected Works
-                        </h2>
-                        <ArtworkCarousel artworks={artworkItems} />
-                    </section>
+                    <ArtworkCarousel artworks={artworkItems} />
                 </aside>
             </main>
         </div>
